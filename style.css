@@ -1,0 +1,305 @@
+/* 1. Global Reset & CSS Variables(Theme Colors) */
+:root {
+    --bg-color: #f8fafc;
+    --card-bg: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --primary: #4f46e5;
+    --border-radius: 12px;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    padding: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* 2. Top Header Styling */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--card-bg);
+    padding: 1.5rem 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+    margin-bottom: 2rem;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Fixes the giant image issue by constraining width & height */
+.avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #e2e8f0;
+}
+
+.app-header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+/* 3. Button Styling */
+.btn.primary-btn {
+    background-color: var(--primary);
+    color: #ffffff;
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn.primary-btn:hover {
+    background-color: #4338ca;
+}
+
+/* 4. Skills Dashboard Grid */
+.skills-section h2 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    color: var(--text-muted);
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+/* 5. IndividualSkill Card Styling */
+.skill-card {
+    background-color: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 4px  rgba(0,0,0,0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.skill-card h3 {
+    font-size: 1.1rem;
+}
+
+.skill-card .category {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05rem;
+}
+
+.progress-info {
+    display:flex;
+    justify-content: space-between;
+    font-weight: 500;
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+}
+
+.streak {
+    color: #e11d48;
+}
+
+/* Progress Bar Styling */
+.progress-bar-container {
+    width: 100%;
+    height:8px;
+    background-color: #e2e8f0;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 0.75rem;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.4s ease-in-out;
+}
+
+/* Modal Overlay(Background Dim) */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(15,23,42,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index:1000;
+}
+
+.modal-overlay.hidden {
+    display:none;  /* Hides modal by default */
+
+}
+
+/* Modal Box */
+.modal-content {
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+    max-width: 420px;
+    width: 100%;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.close-btn {
+    background: none;
+    border:none;
+    font-size: 1.5rem;
+    cursor:pointer;
+    color: var(--text-muted);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    font-size:0.9rem;
+    font-weight: 600;
+}
+
+.form-group select, .form-group input {
+    padding: 0.65rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.secondary-btn {
+    background: #e2e8f0;
+    color: var(--text-main);
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.header-actions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.delete-skill-btn {
+    background: none;
+    border: none;
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding:0 0.25rem;
+    transition: color 0.2s ease;
+    line-height: 1;
+}
+
+.delete-skill-btn:hover {
+    color: #e11d48;
+}
+
+/* practice activity heatmap */
+.heatmap-section {
+    margin-top: 2rem;
+    background: var(--card-bg);
+    padding: 1.5rem 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+}
+
+.heatmap-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+.heatmap-header h2 {
+    font-size: 1.15rem;
+    color: var(--text-main);
+}
+
+.heatmap-legend {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.legend-box {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+}
+
+/* 12 columns (weeks) x 7 rows (days of the week) */
+.heatmap-grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(7, 1fr);
+    grid-auto-columns: 16px;
+    gap: 6px;
+    max-width: 100%;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+}
+
+.heatmap-day {
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+}
+
+.heatmap-day:hover {
+    transform: scale(1.2);
+}
+
+/* intensity color levels */
+.level-0 { background-color: #e2e8f0; }
+.level-1 { background-color: #bbf7d0; }
+.level-2 { background-color: #4ade80; }
+.level-3 { background-color: #16a34a; }

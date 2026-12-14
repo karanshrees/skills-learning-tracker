@@ -1,0 +1,35 @@
+{
+    "user": {
+        "name": "Karan Shrees",
+        "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=Karan"
+    },
+    "skills": [
+        {
+            "id": "1",
+            "name": "JavaScript",
+            "category": "Frontend",
+            "targetHours": 50,
+            "completedHours": 18,
+            "color": "#F7DF1E",
+            "streakDays": 5
+        },
+        {
+            "id": "2",
+            "name": "CSS & Flexbox",
+            "category": "Frontend",
+            "targetHours": 30,
+            "completedHours": 22,
+            "color": "#2965f1",
+            "streakDays": 12
+        },
+        {
+            "id": "3",
+            "name": "HTML Semantics",
+            "category": "Frontend",
+            "targetHours": 20,
+            "completedHours": 20,
+            "color": "#e34f26",
+            "streakDays": 8
+        }
+    ]
+}

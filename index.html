@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills Learning Tracker</title>
+    <!--Link to external stylesheets or scripts -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Top Header / Navigation -->
+    <header class="app-header">
+        <div class="user-profile">
+            <img id="user-avatar" src="user-avatar.png" alt="User Avatar" class="avatar">
+            <h1 id="user-name">Loading...</h1>
+        </div>
+        <div class="header-actions">
+            <button id="log-session-btn" class="btn secondary-btn">+ Log Session</button>
+            <button id="add-skill-btn" class="btn primary-btn">+ Add New Skill</button>
+        </div>
+    </header>
+
+    <!-- Main Dashboard Section -->
+    <main class="dashboard">
+        <!-- Section 1: Skill Cards Grid -->
+        <section class="skills-section">
+            <h2>Your Skills</h2>
+            <div id="skills-container" class="skills-grid">
+                <!-- JavaScript will automatically inject skill cards here -->
+            </div>
+        </section>
+
+        <!--Section 2: Practice Activity Heatmap -->
+        <section class="heatmap-section">
+            <div class="heatmap-header">
+                <h2>Practice Activity Heatmap</h2>
+                <div class="heatmap-legend">
+                    <span>Less</span>
+                    <span class="legend-box level-0"></span>
+                    <span class="legend-box level-1"></span>
+                    <span class="legend-box level-2"></span>
+                    <span class="legend-box level-3"></span>
+                    <span>More</span>
+                </div>
+            </div>
+            <div id="heatmap-grid" class="heatmap-grid">
+                <!-- JavaScript will dynamically generate the heatmap here -->
+            </div>
+        </section>
+    </main>
+
+
+    <!---Modal Popup for Logging Practice Session-->
+    <div id="log-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Log Practice Session</h2>
+                <button id="close-modal-btn" class="close-btn">&times;</button>
+            </div>
+            <form id="log-session-form">
+                <div class="form-group">
+                    <label for="skill-select">Select Skill</label>
+                    <select id="skill-select" required>
+                        <!-- JavaScript will populate skills here dynamically -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="hours-input">Hours Spent</label>
+                    <input type="number" id="hours-input" min="0.5" step="0.5" placeholder="e.g. 1.5" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" id="cancel-btn" class="btn secondary-btn">Cancel</button>
+                    <button type="submit" class="btn primary-btn">Save Session</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Popup for Creating a New Skill  -->
+    <div id="new-skill-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Skill</h2>
+                <button id="close-new-skill-btn" class="close-btn">&times;</button>
+            </div>
+            <form id="new-skill-form">
+                <div class="form-group">
+                    <label for="skill-name-input">Skill Name</label>
+                    <input type="text" id="skill-name-input" placeholder="e.g. JavaScript, Python, Spanish" required>
+                </div>
+                <div class="form-group">
+                    <label for="skill-category-input">Category</label>
+                    <input type="text" id="skill-category-input" placeholder="e.g. Programming, Language, Frontend"
+                        required>
+                </div>
+                <div class="form-group">
+                    <label for="skill-target-input">Target Hours Goal</label>
+                    <input type="number" id="skill-target-input" min="1" step="1" placeholder="e.g. 10" required>
+                </div>
+                <div class="form-group">
+                    <label for="skill-color-input">Card Accent Color</label>
+                    <input type="color" id="skill-color-input" value="#007bff" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" id="cancel-new-skill-btn" class="btn secondary-btn">Cancel</button>
+                    <button type="submit" class="btn primary-btn">Create Skill</button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+
+    <!-- Link external Javascript file at the bottom of body -->
+    <script src="script.js"></script>
+</body>
+
+</html>
